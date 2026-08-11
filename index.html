@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Smart Gadget Item — Smart watches, neckbands, speakers and phones. Cutting-edge tech at prices you'll love.">
+  <meta name="description" content="Smart Gadget Item — Smart watches, neckbands, earbuds, headphones, speakers, phones, power banks, chargers, keyboards and gaming mice. Cutting-edge tech at prices you'll love.">
   <title>Smart Gadget Item — Tech That Keeps Up With Your Life</title>
   <script src="theme.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -54,6 +54,12 @@
           <a href="#products" data-cat="neck">Neckbands</a>
           <a href="#products" data-cat="speaker">Speakers</a>
           <a href="#products" data-cat="phone">Phones</a>
+          <a href="#products" data-cat="buds">Earbuds</a>
+          <a href="#products" data-cat="headphones">Headphones</a>
+          <a href="#products" data-cat="powerbank">Power Banks</a>
+          <a href="#products" data-cat="charger">Chargers</a>
+          <a href="#products" data-cat="keyboard">Keyboards</a>
+          <a href="#products" data-cat="mouse">Mice</a>
         </div>
       </div>
       <button class="cart-btn" id="accountBtn" aria-label="Account">
@@ -184,7 +190,7 @@
       <div class="section-head">
         <span class="eyebrow">The Collection</span>
         <h2>Gadgets you'll actually use</h2>
-        <p>Hand-picked devices for music, calls, fitness and everyday tech life.</p>
+        <p>Hand-picked devices for music, calls, fitness, gaming and everyday tech life.</p>
       </div>
 
       <div class="filter-bar">
@@ -195,6 +201,12 @@
           <button class="filter-btn" data-filter="neck">Neckbands</button>
           <button class="filter-btn" data-filter="speaker">Speakers</button>
           <button class="filter-btn" data-filter="phone">Phones</button>
+          <button class="filter-btn" data-filter="buds">Earbuds</button>
+          <button class="filter-btn" data-filter="headphones">Headphones</button>
+          <button class="filter-btn" data-filter="powerbank">Power Banks</button>
+          <button class="filter-btn" data-filter="charger">Chargers</button>
+          <button class="filter-btn" data-filter="keyboard">Keyboards</button>
+          <button class="filter-btn" data-filter="mouse">Mice</button>
         </div>
       </div>
 
@@ -202,17 +214,7 @@
 
         <article class="product-card reveal" data-cat="watch" data-id="pulse-pro" data-name="Pulse Pro Smart Watch" data-price="4999">
           <a class="product-media" href="product.html?id=pulse-pro" aria-label="View Pulse Pro Smart Watch">
-            <svg viewBox="0 0 120 140" class="svg-product">
-              <rect x="35" y="10" width="50" height="120" rx="16" fill="#1a1f33"/>
-              <rect x="40" y="28" width="40" height="84" rx="10" fill="#0e1220"/>
-              <rect x="40" y="28" width="40" height="84" rx="10" fill="none" stroke="#2563eb"/>
-              <rect x="30" y="38" width="8" height="40" rx="4" fill="#262c44"/>
-              <rect x="82" y="38" width="8" height="40" rx="4" fill="#262c44"/>
-              <circle cx="60" cy="70" r="9" fill="none" stroke="#2563eb" stroke-width="2"/>
-              <line x1="60" y1="70" x2="60" y2="63" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
-              <line x1="60" y1="70" x2="65" y2="73" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
-              <circle cx="49" cy="94" r="4" fill="#facc15"/>
-            </svg>
+            <img class="product-img" src="assets/images/products/pulse-pro.jpg" alt="Pulse Pro Smart Watch">
           </a>
           <div class="product-info">
             <span class="product-tag">Wearables</span>
@@ -230,16 +232,7 @@
 
         <article class="product-card reveal" data-cat="neck" data-id="bassflow" data-name="BassFlow Neckband" data-price="1499">
           <a class="product-media" href="product.html?id=bassflow" aria-label="View BassFlow Neckband">
-            <svg viewBox="0 0 120 140" class="svg-product">
-              <path d="M25 75 C25 45 50 30 60 30 C70 30 95 45 95 75" fill="none" stroke="#262c44" stroke-width="7" stroke-linecap="round"/>
-              <path d="M25 75 C25 45 50 30 60 30 C70 30 95 45 95 75" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 8"/>
-              <rect x="18" y="76" width="14" height="22" rx="7" fill="#facc15"/>
-              <rect x="88" y="76" width="14" height="22" rx="7" fill="#2563eb"/>
-              <rect x="23" y="72" width="4" height="30" rx="2" fill="#0e1220"/>
-              <rect x="93" y="72" width="4" height="30" rx="2" fill="#0e1220"/>
-              <line x1="60" y1="62" x2="60" y2="72" stroke="#ef4444" stroke-width="2"/>
-              <circle cx="60" cy="75" r="4" fill="#ef4444"/>
-            </svg>
+            <img class="product-img" src="assets/images/products/bassflow.jpg" alt="BassFlow Neckband">
           </a>
           <div class="product-info">
             <span class="product-tag">Audio</span>
@@ -257,14 +250,7 @@
 
         <article class="product-card reveal" data-cat="speaker" data-id="boombox" data-name="BoomBox Mini Speaker" data-price="1999">
           <a class="product-media" href="product.html?id=boombox" aria-label="View BoomBox Mini Speaker">
-            <svg viewBox="0 0 120 140" class="svg-product">
-              <rect x="30" y="20" width="60" height="95" rx="18" fill="#1a1f33"/>
-              <rect x="30" y="20" width="60" height="95" rx="18" fill="none" stroke="#2563eb"/>
-              <circle cx="60" cy="62" r="22" fill="#0e1220" stroke="#ef4444"/>
-              <circle cx="60" cy="62" r="10" fill="none" stroke="#2563eb" stroke-width="2"/>
-              <circle cx="60" cy="62" r="4" fill="#facc15"/>
-              <rect x="46" y="95" width="28" height="6" rx="3" fill="#262c44"/>
-            </svg>
+            <img class="product-img" src="assets/images/products/boombox.jpg" alt="BoomBox Mini Speaker">
           </a>
           <div class="product-info">
             <span class="product-tag">Audio</span>
@@ -282,16 +268,7 @@
 
         <article class="product-card reveal" data-cat="phone" data-id="nova-x" data-name="Nova X Smartphone" data-price="14999">
           <a class="product-media" href="product.html?id=nova-x" aria-label="View Nova X Smartphone">
-            <svg viewBox="0 0 120 140" class="svg-product">
-              <rect x="30" y="8" width="60" height="124" rx="14" fill="#1a1f33"/>
-              <rect x="30" y="8" width="60" height="124" rx="14" fill="none" stroke="#ef4444"/>
-              <rect x="52" y="16" width="16" height="5" rx="2.5" fill="#262c44"/>
-              <rect x="35" y="26" width="50" height="92" rx="6" fill="#0e1220"/>
-              <rect x="43" y="34" width="34" height="26" rx="4" fill="#262c44"/>
-              <circle cx="60" cy="70" r="5" fill="#2563eb"/>
-              <circle cx="74" cy="70" r="5" fill="#facc15"/>
-              <rect x="47" y="84" width="26" height="20" rx="4" fill="none" stroke="#2563eb" stroke-width="2"/>
-            </svg>
+            <img class="product-img" src="assets/images/products/nova-x.jpg" alt="Nova X Smartphone">
           </a>
           <div class="product-info">
             <span class="product-tag">Mobiles</span>
@@ -299,6 +276,132 @@
             <p>6.7" 120Hz display, 50MP AI camera and 5000mAh fast-charge battery.</p>
             <div class="product-bottom">
               <span class="price">৳14,999</span>
+              <div class="product-actions">
+                <button class="btn btn-sm btn-cart" data-add-to-cart>Add to Cart</button>
+                <button class="btn btn-sm btn-buy" data-buy-now>Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card reveal" data-cat="watch" data-id="apex-ultra" data-name="Apex Ultra Rugged Watch" data-price="6499">
+          <a class="product-media" href="product.html?id=apex-ultra" aria-label="View Apex Ultra Rugged Watch">
+            <img class="product-img" src="assets/images/products/apex-ultra.jpg" alt="Apex Ultra Rugged Watch">
+          </a>
+          <div class="product-info">
+            <span class="product-tag">Wearables</span>
+            <h3><a class="product-title" href="product.html?id=apex-ultra">Apex Ultra Rugged Watch</a></h3>
+            <p>1.43" AMOLED, built-in GPS, 5ATM waterproof and a 14-day military-grade battery.</p>
+            <div class="product-bottom">
+              <span class="price">৳6,499</span>
+              <div class="product-actions">
+                <button class="btn btn-sm btn-cart" data-add-to-cart>Add to Cart</button>
+                <button class="btn btn-sm btn-buy" data-buy-now>Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card reveal" data-cat="buds" data-id="aero-buds" data-name="AeroBuds Pro TWS" data-price="2499">
+          <a class="product-media" href="product.html?id=aero-buds" aria-label="View AeroBuds Pro TWS">
+            <img class="product-img" src="assets/images/products/aero-buds.jpg" alt="AeroBuds Pro TWS">
+          </a>
+          <div class="product-info">
+            <span class="product-tag">Audio</span>
+            <h3><a class="product-title" href="product.html?id=aero-buds">AeroBuds Pro TWS</a></h3>
+            <p>Active noise cancelling, 32-hour playtime and a wireless-charging case.</p>
+            <div class="product-bottom">
+              <span class="price">৳2,499</span>
+              <div class="product-actions">
+                <button class="btn btn-sm btn-cart" data-add-to-cart>Add to Cart</button>
+                <button class="btn btn-sm btn-buy" data-buy-now>Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card reveal" data-cat="headphones" data-id="studio-max" data-name="StudioMax ANC Headphones" data-price="5999">
+          <a class="product-media" href="product.html?id=studio-max" aria-label="View StudioMax ANC Headphones">
+            <img class="product-img" src="assets/images/products/studio-max.jpg" alt="StudioMax ANC Headphones">
+          </a>
+          <div class="product-info">
+            <span class="product-tag">Audio</span>
+            <h3><a class="product-title" href="product.html?id=studio-max">StudioMax ANC Headphones</a></h3>
+            <p>40mm drivers, hybrid ANC, 40-hour battery and plush memory-foam comfort.</p>
+            <div class="product-bottom">
+              <span class="price">৳5,999</span>
+              <div class="product-actions">
+                <button class="btn btn-sm btn-cart" data-add-to-cart>Add to Cart</button>
+                <button class="btn btn-sm btn-buy" data-buy-now>Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card reveal" data-cat="powerbank" data-id="volt-bank" data-name="VoltBank 20000 Power Bank" data-price="2299">
+          <a class="product-media" href="product.html?id=volt-bank" aria-label="View VoltBank 20000 Power Bank">
+            <img class="product-img" src="assets/images/products/volt-bank.jpg" alt="VoltBank 20000 Power Bank">
+          </a>
+          <div class="product-info">
+            <span class="product-tag">Accessories</span>
+            <h3><a class="product-title" href="product.html?id=volt-bank">VoltBank 20000 Power Bank</a></h3>
+            <p>20000mAh capacity, 22.5W fast charge, dual output and LED digital display.</p>
+            <div class="product-bottom">
+              <span class="price">৳2,299</span>
+              <div class="product-actions">
+                <button class="btn btn-sm btn-cart" data-add-to-cart>Add to Cart</button>
+                <button class="btn btn-sm btn-buy" data-buy-now>Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card reveal" data-cat="charger" data-id="gan-charger" data-name="GaN 65W Fast Charger" data-price="1299">
+          <a class="product-media" href="product.html?id=gan-charger" aria-label="View GaN 65W Fast Charger">
+            <img class="product-img" src="assets/images/products/gan-charger.jpg" alt="GaN 65W Fast Charger">
+          </a>
+          <div class="product-info">
+            <span class="product-tag">Accessories</span>
+            <h3><a class="product-title" href="product.html?id=gan-charger">GaN 65W Fast Charger</a></h3>
+            <p>GaN technology, 65W power, 2x USB-C + USB-A for laptop, phone and tablet.</p>
+            <div class="product-bottom">
+              <span class="price">৳1,299</span>
+              <div class="product-actions">
+                <button class="btn btn-sm btn-cart" data-add-to-cart>Add to Cart</button>
+                <button class="btn btn-sm btn-buy" data-buy-now>Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card reveal" data-cat="keyboard" data-id="mech-key" data-name="MechKey TKL RGB Keyboard" data-price="3499">
+          <a class="product-media" href="product.html?id=mech-key" aria-label="View MechKey TKL RGB Keyboard">
+            <img class="product-img" src="assets/images/products/mech-key.jpg" alt="MechKey TKL RGB Keyboard">
+          </a>
+          <div class="product-info">
+            <span class="product-tag">Gaming</span>
+            <h3><a class="product-title" href="product.html?id=mech-key">MechKey TKL RGB Keyboard</a></h3>
+            <p>Hot-swappable red switches, PBT keycaps, per-key RGB and a compact 87-key layout.</p>
+            <div class="product-bottom">
+              <span class="price">৳3,499</span>
+              <div class="product-actions">
+                <button class="btn btn-sm btn-cart" data-add-to-cart>Add to Cart</button>
+                <button class="btn btn-sm btn-buy" data-buy-now>Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card reveal" data-cat="mouse" data-id="rapid-glide" data-name="RapidGlide Pro Mouse" data-price="1899">
+          <a class="product-media" href="product.html?id=rapid-glide" aria-label="View RapidGlide Pro Mouse">
+            <img class="product-img" src="assets/images/products/rapid-glide.jpg" alt="RapidGlide Pro Mouse">
+          </a>
+          <div class="product-info">
+            <span class="product-tag">Gaming</span>
+            <h3><a class="product-title" href="product.html?id=rapid-glide">RapidGlide Pro Mouse</a></h3>
+            <p>26K DPI optical sensor, 1000Hz polling, 60g ultralight build and 70-hour battery.</p>
+            <div class="product-bottom">
+              <span class="price">৳1,899</span>
               <div class="product-actions">
                 <button class="btn btn-sm btn-cart" data-add-to-cart>Add to Cart</button>
                 <button class="btn btn-sm btn-buy" data-buy-now>Buy Now</button>
@@ -679,7 +782,7 @@
     <div class="container footer-inner">
       <div class="footer-brand">
         <span class="brand-mark">SG</span>
-        <p>Smart Gadget Item — smart watches, neckbands, speakers and phones. Tech for everyone.</p>
+        <p>Smart Gadget Item — smart watches, headphones, earbuds, speakers, phones and accessories. Tech for everyone.</p>
       </div>
       <div class="footer-col">
         <h4>Shop</h4>

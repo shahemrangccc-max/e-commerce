@@ -9,6 +9,12 @@ const CATEGORIES = {
   neck: "Neckbands",
   speaker: "Speakers",
   phone: "Phones",
+  buds: "Earbuds",
+  headphones: "Headphones",
+  powerbank: "Power Banks",
+  charger: "Chargers",
+  keyboard: "Keyboards",
+  mouse: "Mice",
 };
 
 document.addEventListener("DOMContentLoaded", () => {

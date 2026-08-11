@@ -45,6 +45,55 @@
       <circle cx="60" cy="78" r="5" fill="#2563eb"/>
       <circle cx="74" cy="78" r="5" fill="#facc15"/>
     </svg>`,
+    buds: `<svg viewBox="0 0 120 140" class="svg-product">
+      <rect x="28" y="54" width="26" height="30" rx="11" fill="#1a1f33" stroke="#2563eb"/>
+      <rect x="66" y="54" width="26" height="30" rx="11" fill="#1a1f33" stroke="#facc15"/>
+      <rect x="34" y="62" width="14" height="14" rx="7" fill="#0e1220"/>
+      <rect x="72" y="62" width="14" height="14" rx="7" fill="#0e1220"/>
+      <rect x="38" y="44" width="12" height="16" rx="5" fill="#262c44"/>
+      <path d="M58 58 C58 48 63 46 66 46" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+    </svg>`,
+    headphones: `<svg viewBox="0 0 120 140" class="svg-product">
+      <path d="M32 74 V56 a28 28 0 0 1 56 0 V74" fill="none" stroke="#1a1f33" stroke-width="10" stroke-linecap="round"/>
+      <path d="M32 74 V56 a28 28 0 0 1 56 0 V74" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+      <rect x="18" y="70" width="20" height="36" rx="9" fill="#262c44"/>
+      <rect x="82" y="70" width="20" height="36" rx="9" fill="#262c44"/>
+      <rect x="23" y="84" width="10" height="18" rx="5" fill="#0e1220"/>
+      <rect x="87" y="84" width="10" height="18" rx="5" fill="#0e1220"/>
+    </svg>`,
+    powerbank: `<svg viewBox="0 0 120 140" class="svg-product">
+      <rect x="30" y="20" width="60" height="102" rx="14" fill="#1a1f33" stroke="#2563eb"/>
+      <rect x="52" y="12" width="16" height="8" rx="2" fill="#262c44"/>
+      <circle cx="60" cy="50" r="4" fill="#facc15"/>
+      <rect x="42" y="68" width="36" height="24" rx="8" fill="#0e1220" stroke="#2563eb"/>
+      <rect x="37" y="102" width="4" height="7" rx="2" fill="#facc15"/>
+      <rect x="79" y="102" width="4" height="7" rx="2" fill="#facc15"/>
+    </svg>`,
+    charger: `<svg viewBox="0 0 120 140" class="svg-product">
+      <rect x="38" y="14" width="44" height="54" rx="8" fill="#1a1f33" stroke="#2563eb"/>
+      <rect x="52" y="6" width="16" height="8" rx="3" fill="#262c44"/>
+      <path d="M60 68 V118" stroke="#0e1220" stroke-width="7" stroke-linecap="round"/>
+      <path d="M60 68 V118" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/>
+      <rect x="50" y="116" width="20" height="16" rx="4" fill="#262c44"/>
+    </svg>`,
+    keyboard: `<svg viewBox="0 0 120 140" class="svg-product">
+      <rect x="10" y="52" width="100" height="46" rx="9" fill="#1a1f33" stroke="#2563eb"/>
+      <rect x="18" y="60" width="13" height="11" rx="2" fill="#262c44"/>
+      <rect x="34" y="60" width="13" height="11" rx="2" fill="#262c44"/>
+      <rect x="50" y="60" width="13" height="11" rx="2" fill="#262c44"/>
+      <rect x="66" y="60" width="13" height="11" rx="2" fill="#262c44"/>
+      <rect x="82" y="60" width="20" height="11" rx="2" fill="#facc15"/>
+      <rect x="18" y="76" width="26" height="11" rx="2" fill="#2563eb"/>
+      <rect x="48" y="76" width="13" height="11" rx="2" fill="#262c44"/>
+      <rect x="64" y="76" width="13" height="11" rx="2" fill="#262c44"/>
+      <rect x="80" y="76" width="22" height="11" rx="2" fill="#262c44"/>
+    </svg>`,
+    mouse: `<svg viewBox="0 0 120 140" class="svg-product">
+      <path d="M42 54 h36 a20 20 0 0 1 0 40 h-7 l-5 13 h-12 l-5 -13 h-7 a20 20 0 0 1 0 -40 z" fill="#1a1f33" stroke="#2563eb"/>
+      <rect x="55" y="6" width="10" height="34" rx="5" fill="#ef4444"/>
+      <rect x="46" y="40" width="28" height="26" rx="7" fill="#0e1220"/>
+      <rect x="58" y="38" width="5" height="12" rx="2.5" fill="#facc15"/>
+    </svg>`,
   };
 
   var DEFAULT_PRODUCTS = [
@@ -53,6 +102,7 @@
       cat: "watch",
       name: "Pulse Pro Smart Watch",
       price: 4999,
+      image: "assets/images/products/pulse-pro.jpg",
       tag: "Wearables",
       desc: '1.85" AMOLED display, heart-rate & SpO2 tracking, 10-day battery.',
       longDesc:
@@ -81,6 +131,7 @@
       cat: "neck",
       name: "BassFlow Neckband",
       price: 1499,
+      image: "assets/images/products/bassflow.jpg",
       tag: "Audio",
       desc: "Deep bass, ENC dual mics, 24-hour playtime and fast Type-C charging.",
       longDesc:
@@ -109,6 +160,7 @@
       cat: "speaker",
       name: "BoomBox Mini Speaker",
       price: 1999,
+      image: "assets/images/products/boombox.jpg",
       tag: "Audio",
       desc: '360° sound, punchy bass, IPX7 waterproof and 12W of pure volume.',
       longDesc:
@@ -137,6 +189,7 @@
       cat: "phone",
       name: "Nova X Smartphone",
       price: 14999,
+      image: "assets/images/products/nova-x.jpg",
       tag: "Mobiles",
       desc: '6.7" 120Hz display, 50MP AI camera and 5000mAh fast-charge battery.',
       longDesc:
@@ -159,6 +212,209 @@
         Warranty: "1 year",
       },
       box: ["Nova X smartphone", "33W fast charger", "Type-C cable", "Transparent case", "Quick start guide"],
+    },
+    {
+      id: "apex-ultra",
+      cat: "watch",
+      name: "Apex Ultra Rugged Watch",
+      price: 6499,
+      image: "assets/images/products/apex-ultra.jpg",
+      tag: "Wearables",
+      desc: '1.43" AMOLED, built-in GPS, 5ATM waterproof and a 14-day military-grade battery.',
+      longDesc:
+        "Built for the extremes. Apex Ultra pairs a bright 1.43-inch AMOLED display with a military-grade body, 5ATM waterproofing and dual-band GPS so it keeps up anywhere — trails, gym or office. Track 120+ sports, monitor your heart around the clock, and go up to 14 days between charges.",
+      features: [
+        '1.43" AMOLED always-on display',
+        "Dual-band GPS with route tracking",
+        "5ATM waterproof, MIL-STD-810H build",
+        "14-day battery / 25 days in power-save",
+        "120+ sport modes & 24/7 heart-rate",
+        "Bluetooth calling + smart notifications",
+      ],
+      specs: {
+        Display: '1.43" AMOLED',
+        Battery: "Up to 14 days",
+        GPS: "Dual-band (L1 + L5)",
+        "Water Resistance": "5ATM",
+        Durability: "MIL-STD-810H",
+        Connectivity: "Bluetooth 5.3",
+        Warranty: "1 year",
+      },
+      box: ["Apex Ultra watch", "Magnetic charging dock", "Extra strap", "Quick start guide"],
+    },
+    {
+      id: "aero-buds",
+      cat: "buds",
+      name: "AeroBuds Pro TWS",
+      price: 2499,
+      image: "assets/images/products/aero-buds.jpg",
+      tag: "Audio",
+      desc: "Active noise cancelling, 32-hour playtime and a wireless-charging case.",
+      longDesc:
+        "Silence the noise, keep the music. AeroBuds Pro pack hybrid active noise cancelling, rich 10mm drivers and a total of 32 hours of playback with the pocketable case that also charges wirelessly. Touch controls, IPX5 sweat resistance and low-latency game mode make them the only pair you need.",
+      features: [
+        "Hybrid ANC up to -35dB",
+        "32-hour total playtime (ANC off)",
+        "Wireless charging + fast Type-C",
+        "Low-latency game mode (60ms)",
+        "IPX5 sweat & splash resistant",
+        "Transparency mode for calls & commute",
+      ],
+      specs: {
+        Drivers: "10mm dynamic",
+        ANC: "Hybrid, up to -35dB",
+        Playtime: "8h buds / 32h with case",
+        Charging: "Type-C + Qi wireless",
+        Bluetooth: "5.3, dual-device",
+        "Water Resistance": "IPX5",
+        Warranty: "1 year",
+      },
+      box: ["AeroBuds Pro pair", "Charging case", "Eartips (S/M/L)", "Type-C cable", "Quick start guide"],
+    },
+    {
+      id: "studio-max",
+      cat: "headphones",
+      name: "StudioMax ANC Headphones",
+      price: 5999,
+      image: "assets/images/products/studio-max.jpg",
+      tag: "Audio",
+      desc: "40mm drivers, hybrid ANC, 40-hour battery and plush memory-foam comfort.",
+      longDesc:
+        "Studio sound, anywhere. StudioMax uses 40mm dynamic drivers tuned for rich bass and clear highs, hybrid ANC to erase the world around you, and 40 hours of playback on a single charge. Plush memory-foam earcups and a foldable design keep all-day listening effortless.",
+      features: [
+        "40mm dynamic drivers, Hi-Res certified",
+        "Hybrid ANC with ambient mode",
+        "40-hour battery, 10-min charge = 5h",
+        "Memory-foam earcups, foldable design",
+        "Multipoint Bluetooth 5.3",
+        "Built-in mic with ENC for calls",
+      ],
+      specs: {
+        Drivers: "40mm dynamic",
+        ANC: "Hybrid",
+        Playtime: "Up to 40 hours",
+        Charging: "Type-C fast charge",
+        Bluetooth: "5.3 multipoint",
+        Weight: "285g",
+        Warranty: "1 year",
+      },
+      box: ["StudioMax headphones", "Carry pouch", "Audio cable", "Type-C cable", "Quick start guide"],
+    },
+    {
+      id: "volt-bank",
+      cat: "powerbank",
+      name: "VoltBank 20000 Power Bank",
+      price: 2299,
+      image: "assets/images/products/volt-bank.jpg",
+      tag: "Accessories",
+      desc: "20000mAh capacity, 22.5W fast charge, dual output and LED digital display.",
+      longDesc:
+        "Charge everything, everywhere. VoltBank packs 20000mAh of real capacity into a slim shell, pushes up to 22.5W through two USB outputs, and shows exactly how much power is left on its LED display. Fully charge a smartphone 4-5 times or keep a laptop topped up on the go.",
+      features: [
+        "20000mAh high-density Li-Po battery",
+        "22.5W fast charging (USB-C + USB-A)",
+        "Dual-output: two devices at once",
+        "LED digital display with real-time %",
+        "Pass-through charging support",
+        "Premium fabric finish, airline-safe",
+      ],
+      specs: {
+        Capacity: "20000mAh",
+        Output: "USB-C PD 22.5W + USB-A 22.5W",
+        Input: "USB-C PD 18W",
+        Display: "LED digital",
+        Weight: "410g",
+        Safety: "Over-charge / over-current",
+        Warranty: "1 year",
+      },
+      box: ["VoltBank 20000 power bank", "USB-C cable", "Quick start guide"],
+    },
+    {
+      id: "gan-charger",
+      cat: "charger",
+      name: "GaN 65W Fast Charger",
+      price: 1299,
+      image: "assets/images/products/gan-charger.jpg",
+      tag: "Accessories",
+      desc: "GaN technology, 65W power, 2x USB-C + USB-A for laptop, phone and tablet.",
+      longDesc:
+        "One charger for everything. Thanks to gallium-nitride (GaN) technology, this compact 65W charger is powerful enough for a laptop, yet small enough for your pocket. Charge a phone, tablet and earbuds at once with two USB-C ports and one USB-A — foldable pins travel with you.",
+      features: [
+        "65W total GaN output",
+        "2x USB-C (PD) + 1x USB-A (QC)",
+        "Powers laptops, tablets, phones & more",
+        "Foldable plug, ultra-compact design",
+        "Multi-protocol: PD 3.0, QC 4+, PPS",
+        "Smart power distribution across ports",
+      ],
+      specs: {
+        Output: "65W total (USB-C PD 3.0 + USB-A QC 4+)",
+        Ports: "2x USB-C, 1x USB-A",
+        Technology: "GaN (gallium nitride)",
+        Input: "100-240V, global",
+        Plug: "Foldable",
+        Weight: "112g",
+        Warranty: "1 year",
+      },
+      box: ["GaN 65W charger", "Type-C to Type-C cable", "Quick start guide"],
+    },
+    {
+      id: "mech-key",
+      cat: "keyboard",
+      name: "MechKey TKL RGB Keyboard",
+      price: 3499,
+      image: "assets/images/products/mech-key.jpg",
+      tag: "Gaming",
+      desc: "Hot-swappable red switches, PBT keycaps, per-key RGB and a compact 87-key layout.",
+      longDesc:
+        "Type and game in style. MechKey TKL brings a hot-swappable mechanical feel with smooth red switches, premium PBT keycaps and vivid per-key RGB. The space-saving 87-key layout keeps your desk clean, while the aluminium plate and sturdy cable give it a rock-solid feel.",
+      features: [
+        "Hot-swappable mechanical red switches",
+        "Per-key RGB with software customisation",
+        "PBT double-shot keycaps, shine-proof",
+        "87-key TKL layout, aluminium plate",
+        "Anti-ghosting + full-key rollover",
+        "Wired Type-C, detachable cable",
+      ],
+      specs: {
+        Switches: "Hot-swappable linear red",
+        Layout: "87 keys (TKL)",
+        Keycaps: "PBT double-shot",
+        Lighting: "Per-key RGB",
+        Rollover: "NKRO / anti-ghosting",
+        Connection: "Wired USB-C",
+        Warranty: "1 year",
+      },
+      box: ["MechKey TKL keyboard", "Detachable Type-C cable", "Keycap puller", "Switch puller", "Quick start guide"],
+    },
+    {
+      id: "rapid-glide",
+      cat: "mouse",
+      name: "RapidGlide Pro Mouse",
+      price: 1899,
+      image: "assets/images/products/rapid-glide.jpg",
+      tag: "Gaming",
+      desc: "26K DPI optical sensor, 1000Hz polling, 60g ultralight build and 70-hour battery.",
+      longDesc:
+        "Speed you can feel. RapidGlide Pro pairs a 26,000 DPI optical sensor with a feather-light 60g shell and 1000Hz polling for pixel-perfect tracking. Wireless freedom, 70-hour battery, five programmable buttons and skates that glide — engineered for fast, precise play.",
+      features: [
+        "26,000 DPI high-precision optical sensor",
+        "1000Hz polling rate (1ms response)",
+        "Ultralight 60g honeycomb-free shell",
+        "70-hour battery, USB-C fast charging",
+        "5 programmable buttons + on-board memory",
+        "Low-latency 2.4GHz wireless + BT 5.2",
+      ],
+      specs: {
+        Sensor: "26,000 DPI optical",
+        Polling: "1000Hz / 1ms",
+        Weight: "60g",
+        Battery: "Up to 70 hours",
+        Buttons: "5 programmable",
+        Connection: "2.4GHz wireless / BT 5.2 / wired",
+        Warranty: "1 year",
+      },
+      box: ["RapidGlide Pro mouse", "USB-C cable", "2.4GHz dongle", "Extra skates", "Quick start guide"],
     },
   ];
 
@@ -183,7 +439,7 @@
       kicker: "Tech Fest",
       title: "Upgrade Your Lifestyle",
       subtitle:
-        "Premium smart watches, neckbands, speakers and phones — engineered for everyday brilliance.",
+        "Premium smart watches, headphones, earbuds, speakers, phones and accessories — engineered for everyday brilliance.",
       badge: "Up to 40% OFF",
       cta: "Shop Now",
       link: "#products",
