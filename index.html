@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Smart Gadget Item — Smart watches, neckbands, speakers and phones. Cutting-edge tech at prices you'll love.">
+  <title>Smart Gadget Item — Tech That Keeps Up With Your Life</title>
+  <script src="theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="home.css">
+</head>
+<body class="home">
+
+  <!-- ===== TOP BANNER ===== -->
+  <div class="top-banner" id="topBanner" hidden>
+    <div class="container top-banner-inner">
+      <a class="top-banner-text" id="topBannerText" href="#" target="_blank" rel="noopener"></a>
+      <button class="top-banner-close" id="topBannerClose" aria-label="Dismiss banner">✕</button>
+    </div>
+  </div>
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">
+        <span class="brand-mark">SG</span>
+        <span class="brand-name">Smart&nbsp;Gadget&nbsp;Item</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#products">Products</a>
+        <a href="#about">Why Us</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#contact" class="nav-cta">Shop Now</a>
+      </nav>
+      <div class="nav-search" id="navSearch">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" class="search-input" id="searchInput" placeholder="Search products..." aria-label="Search products">
+        <div class="search-results" id="searchResults" hidden></div>
+      </div>
+      <div class="nav-category">
+        <button class="category-btn" id="categoryBtn" aria-label="Categories" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+          <span>Categories</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="category-dropdown" id="categoryDropdown" hidden>
+          <a href="#products" data-cat="all">All Products</a>
+          <a href="#products" data-cat="watch">Smart Watches</a>
+          <a href="#products" data-cat="neck">Neckbands</a>
+          <a href="#products" data-cat="speaker">Speakers</a>
+          <a href="#products" data-cat="phone">Phones</a>
+        </div>
+      </div>
+      <button class="cart-btn" id="accountBtn" aria-label="Account">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+      </button>
+      <button class="cart-btn" id="themeToggle" aria-label="Switch to dark mode">
+        <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+      <button class="cart-btn" id="wishlistBtn" aria-label="Open wishlist">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span class="cart-badge" id="wishlistBadge" hidden>0</span>
+      </button>
+      <button class="cart-btn" id="cartBtn" aria-label="Open cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        <span class="cart-badge" id="cartBadge" hidden>0</span>
+      </button>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== HERO SLIDER ===== -->
+  <section class="hero-slider" id="home" aria-label="Featured promotions">
+    <div class="container">
+      <div class="hs-viewport">
+        <div class="hs-track" id="heroTrack"></div>
+
+        <button class="hs-arrow hs-prev" id="heroPrev" aria-label="Previous slide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button class="hs-arrow hs-next" id="heroNext" aria-label="Next slide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+        <div class="hs-dots" id="heroDots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROMO STRIP ===== -->
+  <section class="promo-strip" aria-label="Mega sale promotion">
+    <div class="container">
+      <div class="promo-banner" id="promoBanner"></div>
+    </div>
+  </section>
+
+  <!-- ===== FLASH SALE ===== -->
+  <section class="flash-section" aria-label="Flash sale">
+    <div class="container">
+      <div class="flash-head">
+        <div class="flash-title-wrap">
+          <h2 class="flash-title">
+            <span class="flash-bolt" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+            </span>
+            Flash Sale
+          </h2>
+          <div class="flash-countdown" id="flashCountdown" aria-label="Sale countdown">
+            <div class="flash-cd-box"><strong id="cdHours">00</strong><span>Hours</span></div>
+            <span class="flash-cd-sep">:</span>
+            <div class="flash-cd-box"><strong id="cdMins">00</strong><span>Mins</span></div>
+            <span class="flash-cd-sep">:</span>
+            <div class="flash-cd-box"><strong id="cdSecs">00</strong><span>Secs</span></div>
+          </div>
+        </div>
+        <a class="flash-viewall" href="#products">View All
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+      <div class="flash-scroll" id="flashScroll"></div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES ===== -->
+  <section class="features section" id="features">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Why Smart Gadget Item</span>
+        <h2>Built around you</h2>
+        <p>Every product in our lineup is chosen for one reason — to make your day a little smarter.</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card reveal">
+          <div class="feature-icon">✦</div>
+          <h3>Genuine Products</h3>
+          <p>100% authentic gadgets sourced directly from trusted manufacturers. No fakes, no compromises.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">⚡</div>
+          <h3>Fast Delivery</h3>
+          <p>Ordered today? Most orders ship within 24 hours, straight to your doorstep.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">🛡</div>
+          <h3>1-Year Warranty</h3>
+          <p>Every device is covered by our full warranty — repairs and replacements handled fast.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">🤝</div>
+          <h3>24/7 Support</h3>
+          <p>Real humans, real answers. Our support team is one message away, day or night.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">💸</div>
+          <h3>Best Prices</h3>
+          <p>Factory-direct pricing means you get flagship features without the flagship price tag.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">↺</div>
+          <h3>Easy Returns</h3>
+          <p>Changed your mind? 7-day hassle-free returns, no questions asked.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRODUCTS ===== -->
+  <section class="products section" id="products">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">The Collection</span>
+        <h2>Gadgets you'll actually use</h2>
+        <p>Hand-picked devices for music, calls, fitness and everyday tech life.</p>
+      </div>
+
+      <div class="filter-bar">
+        <input type="search" class="filter-search" id="filterSearch" placeholder="Search products..." aria-label="Search products">
+        <div class="filter-btns">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="watch">Smart Watches</button>
+          <button class="filter-btn" data-filter="neck">Neckbands</button>
+          <button class="filter-btn" data-filter="speaker">Speakers</button>
+          <button class="filter-btn" data-filter="phone">Phones</button>
+        </div>
+      </div>
+
+      <div class="product-grid">
+
+        <article class="product-card reveal" data-cat="watch" data-id="pulse-pro" data-name="Pulse Pro Smart Watch" data-price="4999">
+          <a class="product-media" href="product.html?id=pulse-pro" aria-label="View Pulse Pro Smart Watch">
+            <svg viewBox="0 0 120 140" class="svg-product">
+              <rect x="35" y="10" width="50" height="120" rx="16" fill="#1a1f33"/>
+              <rect x="40" y="28" width="40" height="84" rx="10" fill="#0e1220"/>
+              <rect x="40" y="28" width="40" height="84" rx="10" fill="none" stroke="#2563eb"/>
+              <rect x="30" y="38" width="8" height="40" rx="4" fill="#262c44"/>
+              <rect x="82" y="38" width="8" height="40" rx="4" fill="#262c44"/>
+              <circle cx="60" cy="70" r="9" fill="none" stroke="#2563eb" stroke-width="2"/>
+              <line x1="60" y1="70" x2="60" y2="63" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+              <line x1="60" y1="70" x2="65" y2="73" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="49" cy="94" r="4" fill="#facc15"/>
+            </svg>
+          </a>
+          <div class="product-info">
+            <span class="product-tag">Wearables</span>
+            <h3><a class="product-title" href="product.html?id=pulse-pro">Pulse Pro Smart Watch</a></h3>
+            <p>1.85" AMOLED display, heart-rate &amp; SpO2 tracking, 10-day battery.</p>
+            <div class="product-bottom">
+              <span class="price">৳4,999</span>
+              <div class="product-actions">
+                <button class="btn btn-sm btn-cart" data-add-to-cart>Add to Cart</button>
+                <button class="btn btn-sm btn-buy" data-buy-now>Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card reveal" data-cat="neck" data-id="bassflow" data-name="BassFlow Neckband" data-price="1499">
+          <a class="product-media" href="product.html?id=bassflow" aria-label="View BassFlow Neckband">
+            <svg viewBox="0 0 120 140" class="svg-product">
+              <path d="M25 75 C25 45 50 30 60 30 C70 30 95 45 95 75" fill="none" stroke="#262c44" stroke-width="7" stroke-linecap="round"/>
+              <path d="M25 75 C25 45 50 30 60 30 C70 30 95 45 95 75" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 8"/>
+              <rect x="18" y="76" width="14" height="22" rx="7" fill="#facc15"/>
+              <rect x="88" y="76" width="14" height="22" rx="7" fill="#2563eb"/>
+              <rect x="23" y="72" width="4" height="30" rx="2" fill="#0e1220"/>
+              <rect x="93" y="72" width="4" height="30" rx="2" fill="#0e1220"/>
+              <line x1="60" y1="62" x2="60" y2="72" stroke="#ef4444" stroke-width="2"/>
+              <circle cx="60" cy="75" r="4" fill="#ef4444"/>
+            </svg>
+          </a>
+          <div class="product-info">
+            <span class="product-tag">Audio</span>
+            <h3><a class="product-title" href="product.html?id=bassflow">BassFlow Neckband</a></h3>
+            <p>Deep bass, ENC dual mics, 24-hour playtime and fast Type-C charging.</p>
+            <div class="product-bottom">
+              <span class="price">৳1,499</span>
+              <div class="product-actions">
+                <button class="btn btn-sm btn-cart" data-add-to-cart>Add to Cart</button>
+                <button class="btn btn-sm btn-buy" data-buy-now>Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card reveal" data-cat="speaker" data-id="boombox" data-name="BoomBox Mini Speaker" data-price="1999">
+          <a class="product-media" href="product.html?id=boombox" aria-label="View BoomBox Mini Speaker">
+            <svg viewBox="0 0 120 140" class="svg-product">
+              <rect x="30" y="20" width="60" height="95" rx="18" fill="#1a1f33"/>
+              <rect x="30" y="20" width="60" height="95" rx="18" fill="none" stroke="#2563eb"/>
+              <circle cx="60" cy="62" r="22" fill="#0e1220" stroke="#ef4444"/>
+              <circle cx="60" cy="62" r="10" fill="none" stroke="#2563eb" stroke-width="2"/>
+              <circle cx="60" cy="62" r="4" fill="#facc15"/>
+              <rect x="46" y="95" width="28" height="6" rx="3" fill="#262c44"/>
+            </svg>
+          </a>
+          <div class="product-info">
+            <span class="product-tag">Audio</span>
+            <h3><a class="product-title" href="product.html?id=boombox">BoomBox Mini Speaker</a></h3>
+            <p>360° sound, punchy bass, IPX7 waterproof and 12W of pure volume.</p>
+            <div class="product-bottom">
+              <span class="price">৳1,999</span>
+              <div class="product-actions">
+                <button class="btn btn-sm btn-cart" data-add-to-cart>Add to Cart</button>
+                <button class="btn btn-sm btn-buy" data-buy-now>Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card reveal" data-cat="phone" data-id="nova-x" data-name="Nova X Smartphone" data-price="14999">
+          <a class="product-media" href="product.html?id=nova-x" aria-label="View Nova X Smartphone">
+            <svg viewBox="0 0 120 140" class="svg-product">
+              <rect x="30" y="8" width="60" height="124" rx="14" fill="#1a1f33"/>
+              <rect x="30" y="8" width="60" height="124" rx="14" fill="none" stroke="#ef4444"/>
+              <rect x="52" y="16" width="16" height="5" rx="2.5" fill="#262c44"/>
+              <rect x="35" y="26" width="50" height="92" rx="6" fill="#0e1220"/>
+              <rect x="43" y="34" width="34" height="26" rx="4" fill="#262c44"/>
+              <circle cx="60" cy="70" r="5" fill="#2563eb"/>
+              <circle cx="74" cy="70" r="5" fill="#facc15"/>
+              <rect x="47" y="84" width="26" height="20" rx="4" fill="none" stroke="#2563eb" stroke-width="2"/>
+            </svg>
+          </a>
+          <div class="product-info">
+            <span class="product-tag">Mobiles</span>
+            <h3><a class="product-title" href="product.html?id=nova-x">Nova X Smartphone</a></h3>
+            <p>6.7" 120Hz display, 50MP AI camera and 5000mAh fast-charge battery.</p>
+            <div class="product-bottom">
+              <span class="price">৳14,999</span>
+              <div class="product-actions">
+                <button class="btn btn-sm btn-cart" data-add-to-cart>Add to Cart</button>
+                <button class="btn btn-sm btn-buy" data-buy-now>Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHY US / ABOUT ===== -->
+  <section class="about section" id="about">
+    <div class="container about-inner">
+      <div class="about-visual reveal">
+        <div class="about-card card-a">
+          <span class="about-emoji">🚀</span>
+          <strong>2,500+</strong>
+          <span>Orders shipped monthly</span>
+        </div>
+        <div class="about-card card-b">
+          <span class="about-emoji">🔒</span>
+          <strong>100%</strong>
+          <span>Secure payments</span>
+        </div>
+        <div class="about-card card-c">
+          <span class="about-emoji">⚡</span>
+          <strong>24 hrs</strong>
+          <span>Avg. dispatch time</span>
+        </div>
+      </div>
+      <div class="about-copy reveal">
+        <span class="eyebrow">About Us</span>
+        <h2>Gadgets you'll love,<br>backed by a team you can trust</h2>
+        <p>Smart Gadget Item started with a simple idea: great technology shouldn't be complicated or overpriced. Today we help thousands of customers upgrade their everyday — from morning workouts to late-night playlists.</p>
+        <ul class="about-list">
+          <li>Fully sealed &amp; quality-checked before dispatch</li>
+          <li>Free shipping on orders over ৳3,000</li>
+          <li>Dedicated support, in your language</li>
+        </ul>
+        <a href="#products" class="btn btn-primary">Start Shopping</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="testimonials section" id="testimonials">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Reviews</span>
+        <h2>Loved by 10,000+ customers</h2>
+        <p>Don't take our word for it — here's what real buyers say.</p>
+      </div>
+      <div class="testimonial-grid">
+        <figure class="testimonial-card reveal">
+          <div class="stars">★★★★★</div>
+          <blockquote>"The smart watch is unreal at this price. Battery lasts a week and the screen is gorgeous."</blockquote>
+          <figcaption><strong>Arjun M.</strong><span>Verified Buyer · Pulse Pro</span></figcaption>
+        </figure>
+        <figure class="testimonial-card reveal">
+          <div class="stars">★★★★★</div>
+          <blockquote>"Ordered the neckband on Monday, it arrived Wednesday. Sound quality beats brands double the cost."</blockquote>
+          <figcaption><strong>Priya S.</strong><span>Verified Buyer · BassFlow</span></figcaption>
+        </figure>
+        <figure class="testimonial-card reveal">
+          <div class="stars">★★★★★</div>
+          <blockquote>"Great support. Had a small issue and it was resolved within a day. Highly recommended store."</blockquote>
+          <figcaption><strong>Rahul K.</strong><span>Verified Buyer · Nova X</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta section" id="contact">
+    <div class="container cta-box reveal">
+      <span class="eyebrow">Limited Time Offer</span>
+      <h2>Get <span class="gradient-text">15% off</span> your first order</h2>
+      <p>Subscribe to our newsletter and grab the discount plus early access to new arrivals.</p>
+      <form class="cta-form" id="ctaForm">
+        <input type="email" placeholder="Enter your email address" required>
+        <button type="submit" class="btn btn-primary">Claim Discount</button>
+      </form>
+      <p class="form-note" id="formNote" hidden>Thanks! Check your inbox for your 15% code. 🎉</p>
+      <div class="cta-contacts">
+        <a href="https://wa.me/8801731277132" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="mailto:hello@smartgadgetitem.com">hello@smartgadgetitem.com</a>
+        <a href="tel:+8801731277132">+880 1731-277132</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CART DRAWER ===== -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+
+  <div class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button class="cart-close" id="cartClose" aria-label="Close cart">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-empty" id="cartEmpty">
+      <span class="cart-empty-icon">🛒</span>
+      <p>Your cart is empty.</p>
+      <a href="#products" class="btn btn-primary" id="cartEmptyShop">Shop Now</a>
+    </div>
+    <div class="cart-footer" id="cartFooter" hidden>
+      <div class="cart-subtotal">
+        <span>Subtotal</span>
+        <strong id="cartSubtotal">৳0</strong>
+      </div>
+      <button class="btn btn-primary btn-block" id="checkoutBtn">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <!-- ===== WISHLIST DRAWER ===== -->
+  <div class="cart-overlay" id="wishlistOverlay"></div>
+
+  <div class="cart-drawer" id="wishlistDrawer" aria-hidden="true">
+    <div class="cart-header">
+      <h3>Your Wishlist</h3>
+      <button class="cart-close" id="wishlistClose" aria-label="Close wishlist">✕</button>
+    </div>
+    <div class="cart-items" id="wishlistItems"></div>
+    <div class="cart-empty" id="wishlistEmpty">
+      <span class="cart-empty-icon">💖</span>
+      <p>Your wishlist is empty.</p>
+      <a href="#products" class="btn btn-primary" id="wishlistEmptyShop">Shop Now</a>
+    </div>
+    <div class="cart-footer" id="wishlistFooter" hidden>
+      <button class="btn btn-primary btn-block" id="wishlistMoveAll">Move All to Cart</button>
+    </div>
+  </div>
+
+  <!-- ===== CHECKOUT MODAL (bKash Personal) ===== -->
+  <div class="checkout-modal" id="checkoutModal" hidden>
+    <div class="checkout-box">
+      <button class="checkout-close" id="checkoutClose" aria-label="Close checkout">✕</button>
+
+      <div class="checkout-view" id="checkoutView">
+        <div class="bkash-brand">
+          <span class="bkash-logo">bKash</span>
+          <span class="bkash-tag">Personal</span>
+        </div>
+        <h2>Checkout</h2>
+
+        <div class="order-summary" id="orderSummary"></div>
+
+        <span class="field-label">Delivery Area</span>
+        <div class="delivery-options" id="deliveryOptions">
+          <label class="option-card">
+            <input type="radio" name="delivery" value="inside" checked>
+            <span class="option-title">Inside Dhaka</span>
+            <strong>৳80</strong>
+          </label>
+          <label class="option-card">
+            <input type="radio" name="delivery" value="outside">
+            <span class="option-title">Outside Dhaka</span>
+            <strong>৳120</strong>
+          </label>
+        </div>
+
+        <span class="field-label">Payment Method</span>
+        <div class="payment-options" id="paymentOptions">
+          <label class="option-card pm">
+            <input type="radio" name="payment" value="bkash" checked>
+            <span class="option-title"><span class="pm-dot pm-bkash">bKash</span></span>
+            <span class="option-sub">Personal · Send Money</span>
+          </label>
+          <label class="option-card pm">
+            <input type="radio" name="payment" value="cod">
+            <span class="option-title"><span class="pm-dot pm-cod">COD</span></span>
+            <span class="option-sub">Cash on Delivery</span>
+          </label>
+        </div>
+
+        <div id="bkashPanel">
+          <ol class="bkash-instructions">
+            <li>Open your bKash app and choose <strong>Send Money</strong>.</li>
+            <li>Send the total amount to the number below.</li>
+            <li>Enter the <strong>Transaction ID (TrxID)</strong> from your bKash SMS to confirm.</li>
+          </ol>
+          <div class="bkash-number">
+            <span>Send Money to</span>
+            <strong id="bkashAccount">01731-277132</strong>
+          </div>
+          <form class="bkash-form" id="bkashForm">
+            <label>
+              Your bKash Mobile Number
+              <input type="tel" id="bkashPhone" placeholder="01XXXXXXXXX" autocomplete="tel" required>
+            </label>
+            <label>
+              Transaction ID (TrxID)
+              <input type="text" id="bkashTrxid" placeholder="e.g. 8H7X2KQ5M1" autocomplete="off" required>
+            </label>
+            <button type="submit" class="btn btn-primary btn-block">Confirm Order</button>
+          </form>
+          <p class="bkash-note">Orders are confirmed after your bKash payment is manually verified (usually within 1–2 hours). We'll notify you via SMS.</p>
+        </div>
+
+        <div id="codPanel" hidden>
+          <div class="cod-note">
+            <span class="cod-icon">💵</span>
+            <p>Pay in cash when your order arrives. Keep the exact amount ready for the delivery person.</p>
+          </div>
+          <form class="bkash-form" id="codForm">
+            <label>
+              Delivery Address
+              <input type="text" id="codAddress" placeholder="House, Road, Area, City" autocomplete="street-address" required>
+            </label>
+            <label>
+              Phone Number
+              <input type="tel" id="codPhone" placeholder="01XXXXXXXXX" autocomplete="tel" required>
+            </label>
+            <button type="submit" class="btn btn-primary btn-block">Place Order</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="checkout-view checkout-success" id="checkoutSuccess" hidden>
+        <span class="success-icon">✓</span>
+        <h2>Order Placed!</h2>
+        <p id="successMsg">Your order has been placed.</p>
+        <div class="success-order-id">
+          <span>Your Order ID</span>
+          <strong id="successOrderId">—</strong>
+        </div>
+        <a class="btn btn-ghost" id="successTrack" href="#" target="_blank" rel="noopener">Track Order</a>
+        <button class="btn btn-primary" id="successDone">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ACCOUNT MODAL ===== -->
+  <div class="checkout-modal" id="accountModal" hidden>
+    <div class="checkout-box account-box">
+      <button class="checkout-close" id="accountClose" aria-label="Close account">✕</button>
+
+      <div id="accountAuth">
+        <h2 id="accountTitle">Account</h2>
+
+        <div class="account-tabs" id="accountTabs">
+          <button class="tab active" data-tab="login">Login</button>
+          <button class="tab" data-tab="register">Create Account</button>
+        </div>
+
+        <form class="bkash-form" id="loginForm">
+          <label>
+            Phone Number
+            <input type="tel" id="loginPhone" placeholder="01XXXXXXXXX" autocomplete="tel" required>
+          </label>
+          <label>
+            Password
+            <span class="pass-field">
+              <input type="password" id="loginPassword" placeholder="Your password" autocomplete="current-password" required>
+              <button type="button" class="pass-toggle" data-eye="loginPassword" aria-label="Show password">
+                <svg class="eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+              </button>
+            </span>
+          </label>
+          <button type="submit" class="btn btn-primary btn-block">Login</button>
+          <p class="form-error" id="loginError" hidden>Invalid phone number or password.</p>
+        </form>
+
+        <form class="bkash-form" id="registerForm" hidden>
+          <label>
+            Full Name
+            <input type="text" id="regName" placeholder="Your name" autocomplete="name" required>
+          </label>
+          <label>
+            Phone Number
+            <input type="tel" id="regPhone" placeholder="01XXXXXXXXX" autocomplete="tel" required>
+          </label>
+          <label>
+            Password
+            <span class="pass-field">
+              <input type="password" id="regPassword" placeholder="Minimum 6 characters" autocomplete="new-password" minlength="6" required>
+              <button type="button" class="pass-toggle" data-eye="regPassword" aria-label="Show password">
+                <svg class="eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+              </button>
+            </span>
+          </label>
+          <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+          <p class="form-error" id="regError" hidden>Something went wrong.</p>
+        </form>
+      </div>
+
+      <div id="accountMenu" hidden>
+        <span class="account-hello">Welcome back</span>
+        <h2 id="accountName">Customer</h2>
+        <div class="account-menu-btns">
+          <button class="btn btn-primary btn-block" id="profileBtn">My Profile</button>
+          <button class="btn btn-ghost btn-block" id="myOrdersBtn">My Orders</button>
+          <a class="btn btn-ghost btn-block" href="track.html" target="_blank" rel="noopener">Track an Order</a>
+          <button class="btn btn-ghost btn-block" id="logoutBtn">Logout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MY ORDERS MODAL ===== -->
+  <div class="checkout-modal" id="ordersModal" hidden>
+    <div class="checkout-box orders-box">
+      <button class="checkout-close" id="ordersClose" aria-label="Close orders">✕</button>
+      <h2>My Orders</h2>
+      <div class="my-orders-list" id="myOrdersList"></div>
+    </div>
+  </div>
+
+  <!-- ===== PROFILE MODAL ===== -->
+  <div class="checkout-modal" id="profileModal" hidden>
+    <div class="checkout-box">
+      <button class="checkout-close" id="profileClose" aria-label="Close profile">✕</button>
+      <h2>My Profile</h2>
+
+      <form class="bkash-form" id="profileForm">
+        <label>
+          Full Name
+          <input type="text" id="pfName" placeholder="Your name" autocomplete="name" required>
+        </label>
+        <label>
+          Phone (used for login)
+          <input type="tel" id="pfPhone" disabled>
+        </label>
+        <label>
+          Email
+          <input type="email" id="pfEmail" placeholder="you@email.com" autocomplete="email">
+        </label>
+        <label>
+          Billing Address
+          <input type="text" id="pfBilling" placeholder="House, Road, Area" autocomplete="billing street-address">
+        </label>
+        <label>
+          Shipping Address
+          <input type="text" id="pfShipping" placeholder="House, Road, Area, City" autocomplete="shipping street-address">
+        </label>
+        <button type="submit" class="btn btn-primary btn-block">Save Profile</button>
+      </form>
+
+      <hr class="profile-divider">
+
+      <h3 class="profile-subhead">Change Password</h3>
+      <form class="bkash-form" id="passForm">
+        <label>
+          Current Password
+          <span class="pass-field">
+            <input type="password" id="pfCurrent" placeholder="Current password" autocomplete="current-password" required>
+            <button type="button" class="pass-toggle" data-eye="pfCurrent" aria-label="Show password">
+              <svg class="eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+            </button>
+          </span>
+        </label>
+        <label>
+          New Password
+          <span class="pass-field">
+            <input type="password" id="pfNew" placeholder="Minimum 6 characters" autocomplete="new-password" minlength="6" required>
+            <button type="button" class="pass-toggle" data-eye="pfNew" aria-label="Show password">
+              <svg class="eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+            </button>
+          </span>
+        </label>
+        <button type="submit" class="btn btn-ghost btn-block">Update Password</button>
+        <p class="form-error" id="passError" hidden>Wrong current password.</p>
+        <p class="form-error" id="passSuccess" hidden style="color: var(--accent);">Password updated.</p>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark">SG</span>
+        <p>Smart Gadget Item — smart watches, neckbands, speakers and phones. Tech for everyone.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a href="#products">Smart Watches</a>
+        <a href="#products">Neckbands</a>
+        <a href="#products">Speakers</a>
+        <a href="#products">Phones</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#about">About Us</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#">Shipping</a>
+        <a href="#">Returns</a>
+        <a href="#">Warranty</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Smart Gadget Item. All rights reserved.</span>
+      <div class="footer-bottom-links">
+        <a href="track.html" class="admin-link">Track Order</a>
+        <a href="admin.html" class="admin-link">Admin</a>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#home" class="back-to-top" id="backToTop" aria-label="Back to top">↑</a>
+
+  <a href="https://wa.me/8801731277132" class="wa-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <span class="wa-pulse"></span>
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <script src="products-data.js"></script>
+  <script src="wishlist.js"></script>
+  <script src="script.js"></script>
+  <script src="home.js"></script>
+</body>
+</html>
