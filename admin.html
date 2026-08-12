@@ -85,6 +85,7 @@
         <button class="admin-tab active" data-pane="orders">Orders</button>
         <button class="admin-tab" data-pane="products">Products</button>
         <button class="admin-tab" data-pane="customers">Customers</button>
+        <button class="admin-tab" data-pane="messages">Messages</button>
         <button class="admin-tab" data-pane="banner">Banner</button>
       </div>
 
@@ -180,6 +181,27 @@
         </div>
         <div class="admin-orders" id="customerList">
           <p class="no-orders">No customers yet.</p>
+        </div>
+      </div>
+
+      <!-- ===== MESSAGES PANE ===== -->
+      <div id="paneMessages" hidden>
+        <div class="admin-stats">
+          <div class="stat-card"><strong id="msgTotal">0</strong><span>Total Messages</span></div>
+          <div class="stat-card"><strong id="msgNew">0</strong><span>Unresolved</span></div>
+          <div class="stat-card"><strong id="msgResolved">0</strong><span>Resolved</span></div>
+        </div>
+        <div class="customer-search">
+          <input type="search" id="msgSearch" placeholder="Search messages, names or phones..." autocomplete="off">
+        </div>
+        <div class="msg-filters">
+          <button class="filter-btn active" data-msg-filter="all">All</button>
+          <button class="filter-btn" data-msg-filter="chat">Chat</button>
+          <button class="filter-btn" data-msg-filter="complaint">Complaints</button>
+          <button class="filter-btn" data-msg-filter="new">Unresolved</button>
+        </div>
+        <div class="admin-orders" id="messageList">
+          <p class="no-orders">No messages yet.</p>
         </div>
       </div>
 

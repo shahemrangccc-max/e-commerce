@@ -189,6 +189,19 @@ body { padding-top: 74px; }
 }
 .admin-tab:hover { color: var(--text); border-color: var(--accent); }
 .admin-tab.active { background: var(--gradient); color: #ffffff; border-color: transparent; }
+.admin-tab .tab-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  margin-left: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  border-radius: 999px;
+  color: #ffffff;
+  background: var(--accent-2);
+}
 
 /* ===== PRODUCT FORM ===== */
 .product-form-card {
@@ -397,3 +410,63 @@ body { padding-top: 74px; }
   .form-grid { grid-template-columns: 1fr; }
   .admin-product { flex-wrap: wrap; }
 }
+
+/* ===== ADMIN MESSAGES ===== */
+.msg-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.msg-filters .filter-btn { padding: 8px 16px; }
+.msg-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 14px;
+}
+.msg-card.is-new { border-color: rgba(37, 99, 235, 0.5); box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.15); }
+.msg-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+.msg-card-head > div { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.msg-type {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.msg-type.chat { background: var(--info-soft); color: var(--info); border: 1px solid var(--info-border); }
+.msg-type.complaint { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger-border); }
+.msg-status {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+.msg-status.resolved { background: rgba(34, 197, 94, 0.14); color: #16a34a; border: 1px solid rgba(34, 197, 94, 0.4); }
+[data-theme="dark"] .msg-status.resolved { color: #4ade80; }
+.msg-from { font-weight: 800; font-size: 0.98rem; }
+.msg-meta { font-size: 0.8rem; color: var(--muted); }
+.msg-text {
+  background: var(--bg-soft);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin: 10px 0 14px;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+.msg-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.msg-actions .btn-sm { border-radius: 10px; }

@@ -1,6 +1,7 @@
 const ORDERS_KEY = "sgi_orders";
 const PRODUCTS_KEY = "sgi_products";
 const USERS_KEY = "sgi_users";
+const MSGS_KEY = "sgi_messages";
 const ADMIN_PASSWORD = "admin123";
 const SESSION_KEY = "sgi_admin_auth";
 
@@ -128,6 +129,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const paneBanner = document.getElementById("paneBanner");
   const customerSearch = document.getElementById("customerSearch");
   const customerList = document.getElementById("customerList");
+  const paneMessages = document.getElementById("paneMessages");
+  const msgSearch = document.getElementById("msgSearch");
+  const messageList = document.getElementById("messageList");
   const productForm = document.getElementById("productForm");
   const adminProductList = document.getElementById("adminProductList");
   const adminProductCount = document.getElementById("adminProductCount");
@@ -161,7 +165,10 @@ document.addEventListener("DOMContentLoaded", () => {
     console.log("showView:", authed);
     loginView.hidden = authed;
     dashboardView.hidden = !authed;
-    if (authed) render();
+    if (authed) {
+      render();
+      renderMessageBadge();
+    }
   }
 
   // Force login view visible immediately as fallback
@@ -596,6 +603,175 @@ document.addEventListener("DOMContentLoaded", () => {
 
   customerSearch.addEventListener("input", renderCustomers);
 
+  /* ================= MESSAGES (live chat + complaints) ================= */
+  function getMessages() {
+    try {
+      const data = JSON.parse(localStorage.getItem(MSGS_KEY));
+      return Array.isArray(data) ? data : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveMessages(list) {
+    localStorage.setItem(MSGS_KEY, JSON.stringify(list));
+  }
+
+  let msgFilter = "all";
+  let msgQuery = "";
+
+  function renderMessageBadge() {
+    const newCount = getMessages().filter((m) => String(m.status || "").toLowerCase() === "new").length;
+    const tab = document.querySelector('.admin-tab[data-pane="messages"]');
+    if (!tab) return;
+    let badge = tab.querySelector(".tab-badge");
+    if (newCount > 0) {
+      if (!badge) {
+        badge = document.createElement("span");
+        badge.className = "tab-badge";
+        tab.appendChild(badge);
+      }
+      badge.textContent = newCount;
+    } else if (badge) {
+      badge.remove();
+    }
+  }
+
+  function renderMessages() {
+    const list = getMessages();
+    const query = msgQuery.toLowerCase();
+
+    let total = list.length;
+    let newCount = 0;
+    let resolved = 0;
+    list.forEach((m) => {
+      const st = String(m.status || "").toLowerCase();
+      if (st === "new") newCount++;
+      if (st === "resolved") resolved++;
+    });
+
+    document.getElementById("msgTotal").textContent = total;
+    document.getElementById("msgNew").textContent = newCount;
+    document.getElementById("msgResolved").textContent = resolved;
+
+    let filtered = list;
+    if (msgFilter === "chat") filtered = filtered.filter((m) => m.type === "chat");
+    else if (msgFilter === "complaint") filtered = filtered.filter((m) => m.type === "complaint");
+    else if (msgFilter === "new") filtered = filtered.filter((m) => String(m.status || "").toLowerCase() === "new");
+    if (query) {
+      filtered = filtered.filter(
+        (m) =>
+          (m.name || "").toLowerCase().includes(query) ||
+          (m.phone || "").toLowerCase().includes(query) ||
+          (m.text || "").toLowerCase().includes(query) ||
+          (m.topic || "").toLowerCase().includes(query)
+      );
+    }
+    filtered = filtered.slice().reverse();
+
+    if (filtered.length === 0) {
+      messageList.innerHTML = `<p class="no-orders">${
+        total === 0 ? "No messages yet. They will appear here when customers chat or submit a complaint." : "No matching messages."
+      }</p>`;
+      return;
+    }
+
+    const waNumber = "8801731277132";
+    messageList.innerHTML = filtered
+      .map((m, i) => {
+        const isNew = String(m.status || "").toLowerCase() === "new";
+        const date = m.createdAt ? new Date(m.createdAt).toLocaleString() : "—";
+        const topic = m.topic ? `<span class="msg-meta"> · ${escapeHtml(m.topic)}</span>` : "";
+        const name = m.name ? escapeHtml(m.name) : "Website visitor";
+        const phone = m.phone ? ` · ${escapeHtml(m.phone)}` : "";
+        const replyText = encodeURIComponent(
+          (m.type === "complaint" ? "Re: your complaint about " + (m.topic || "") + "\n" : "Re: your message\n") +
+            "Hi " + name + ", thanks for reaching out to Smart Gadget Item.\n"
+        );
+        return `
+          <article class="msg-card ${isNew ? "is-new" : ""}">
+            <div class="msg-card-head">
+              <div>
+                <span class="msg-type ${m.type === "complaint" ? "complaint" : "chat"}">${m.type === "complaint" ? "Complaint" : "Chat"}</span>
+                <span class="msg-status ${!isNew ? "resolved" : ""}">${isNew ? "New" : "Resolved"}</span>
+                <span class="msg-from">${name}${phone}</span>
+                <span class="msg-meta">${escapeHtml(date)}${topic}</span>
+              </div>
+            </div>
+            <p class="msg-text">${escapeHtml(m.text)}</p>
+            <div class="msg-actions">
+              <button class="btn btn-primary btn-sm" data-msg-reply="${i}">Reply via WhatsApp</button>
+              <button class="btn btn-ghost btn-sm" data-msg-resolve="${i}">${isNew ? "Mark Resolved" : "Reopen"}</button>
+              <button class="delete-btn" data-msg-del="${i}">Delete</button>
+            </div>
+          </article>`;
+      })
+      .join("");
+
+    messageList.querySelectorAll("[data-msg-reply]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const m = filtered[Number(btn.dataset.msgReply)];
+        if (!m) return;
+        const phone = (m.phone || "").replace(/[^0-9]/g, "");
+        const target = phone ? phone.replace(/^0/, "880") : waNumber;
+        const topic = m.type === "complaint" ? "Complaint: " + (m.topic || "") + "\n" : "";
+        window.open(
+          "https://wa.me/" + target + "?text=" +
+            encodeURIComponent(topic + "Hi " + (m.name || "there") + ", thanks for reaching out to Smart Gadget Item — how can we help?\n\n" + (m.text || "")),
+          "_blank",
+          "noopener"
+        );
+        const listNow = getMessages();
+        const real = listNow.find((x) => x.id === m.id);
+        if (real && String(real.status || "").toLowerCase() === "new") {
+          real.status = "replied";
+          saveMessages(listNow);
+          renderMessages();
+          renderMessageBadge();
+        }
+      });
+    });
+
+    messageList.querySelectorAll("[data-msg-resolve]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const m = filtered[Number(btn.dataset.msgResolve)];
+        if (!m) return;
+        const listNow = getMessages();
+        const real = listNow.find((x) => x.id === m.id);
+        if (!real) return;
+        real.status = String(real.status || "").toLowerCase() === "resolved" ? "new" : "resolved";
+        saveMessages(listNow);
+        renderMessages();
+        renderMessageBadge();
+      });
+    });
+
+    messageList.querySelectorAll("[data-msg-del]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!confirm("Delete this message?")) return;
+        const m = filtered[Number(btn.dataset.msgDel)];
+        if (!m) return;
+        const listNow = getMessages().filter((x) => x.id !== m.id);
+        saveMessages(listNow);
+        renderMessages();
+        renderMessageBadge();
+      });
+    });
+  }
+
+  msgSearch.addEventListener("input", () => {
+    msgQuery = msgSearch.value.trim();
+    renderMessages();
+  });
+
+  document.querySelectorAll("[data-msg-filter]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-msg-filter]").forEach((b) => b.classList.toggle("active", b === btn));
+      msgFilter = btn.dataset.msgFilter;
+      renderMessages();
+    });
+  });
+
   /* ================= BANNER ================= */
   const BANNER_KEY = "sgi_banner";
   const bannerForm = document.getElementById("bannerForm");
@@ -805,15 +981,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* ================= TABS ================= */
   function switchPane(name) {
-    const titles = { orders: "Orders", products: "Products", customers: "Customers", banner: "Banner" };
+    const titles = { orders: "Orders", products: "Products", customers: "Customers", messages: "Messages", banner: "Banner" };
     dashboardTitle.textContent = titles[name] || "Dashboard";
     adminTabs.forEach((t) => t.classList.toggle("active", t.dataset.pane === name));
     paneOrders.hidden = name !== "orders";
     paneProducts.hidden = name !== "products";
     paneCustomers.hidden = name !== "customers";
+    paneMessages.hidden = name !== "messages";
     paneBanner.hidden = name !== "banner";
     if (name === "products") renderProducts();
     if (name === "customers") renderCustomers();
+    if (name === "messages") renderMessages();
     if (name === "banner") {
       loadBannerForm();
       renderHeroEditor();
